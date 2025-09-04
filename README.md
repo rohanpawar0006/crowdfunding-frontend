@@ -30,7 +30,7 @@ Make sure you have Node.js and npm installed on your machine.
  * Node.js (which includes npm)
 Installation & Setup
  * Clone the repository:
-   git clone [https://github.com/your-username/fundnest.git](https://github.com/your-username/fundnest.git)
+   git clone [https://github.com/your-username/fundnest.git](https://github.com/rohanpawar0006/fundnest.git)
 
  * Navigate to the project directory:
    cd fundnest
