@@ -49,3 +49,6 @@ This repository currently contains the complete, fully functional frontend. The 
  * Payment Integration: Implementing a secure payment flow with Stripe or a similar service.
  * Admin Panel: A dashboard for administrators to approve, reject, and manage campaigns.
 Thank you for checking out FundNest!
+
+<!-- Forced deployment trigger -->
+
