@@ -2,7 +2,6 @@ const User = require('../models/userModel');
 const Campaign = require('../models/campaignModel');
 const Donation = require('../models/donationModel');
 const generateToken = require('../utils/generateToken');
-const { validationResult } = require('express-validator');
 
 // @desc    Register a new user
 // @route   POST /api/users

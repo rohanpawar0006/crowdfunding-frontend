@@ -8,8 +8,12 @@ export const formatCurrency = (amount) => {
   }).format(amount);
 };
 
-export const calculateDaysLeft = (deadline) => {
-  const diff = new Date(deadline) - new Date();
-  const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
-  return days > 0 ? days : 0;
-};
+
+  
+  export const calculateDaysLeft = (deadline) => {
+    const now = new Date();
+    const deadlineDate = new Date(deadline);
+    const diffTime = deadlineDate - now;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays > 0 ? diffDays : 0;
+  };

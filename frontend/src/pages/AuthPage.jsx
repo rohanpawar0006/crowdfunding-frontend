@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { loginUser, signupUser, setAuthToken } from '../services/api';
+import { login, signupUser, setAuthToken } from '../services/api';
 
 const AuthPage = ({ isLogin, onAuth }) => {
     const [email, setEmail] = useState('');
@@ -17,7 +17,7 @@ const AuthPage = ({ isLogin, onAuth }) => {
         try {
             let data;
             if (isLogin) {
-                const response = await loginUser(email, password);
+                const response = await login(email, password);
                 data = response.data;
             } else {
                 const response = await signupUser(name, email, password);

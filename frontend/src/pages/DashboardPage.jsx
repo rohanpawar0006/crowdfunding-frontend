@@ -3,11 +3,16 @@ import { Link } from 'react-router-dom';
 import { getUserProfile } from '../services/api';
 import ProgressBar from '../components/ProgressBar';
 import { formatCurrency } from '../utils/helpers';
+import { useSavedCampaigns } from '../context/SavedCampaignsContext';
+import CampaignCard from '../components/CampaignCard';
+import EditProfileModal from '../components/EditProfileModal';
 
-const DashboardPage = ({ user }) => {
+const DashboardPage = ({ user, onProfileUpdate }) => {
     const [profileData, setProfileData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const { savedCampaigns } = useSavedCampaigns();
+    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
     useEffect(() => {
         const fetchProfileData = async () => {
@@ -43,9 +48,31 @@ const DashboardPage = ({ user }) => {
 
     return (
         <div className="bg-gray-50 min-h-screen py-12">
+            {isEditModalOpen && <EditProfileModal user={user} onClose={() => setIsEditModalOpen(false)} onProfileUpdate={onProfileUpdate} />}
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h1 className="text-3xl font-bold text-gray-800 mb-2">Welcome back, {user.name}!</h1>
-                <p className="text-lg text-gray-600 mb-8">Here's an overview of your activity on FundNest.</p>
+                <div className="flex justify-between items-center mb-8">
+                    <div>
+                        <h1 className="text-3xl font-bold text-gray-800 mb-2">Welcome back, {user.name}!</h1>
+                        <p className="text-lg text-gray-600">Here's an overview of your activity on FundNest.</p>
+                    </div>
+                    <button onClick={() => setIsEditModalOpen(true)} className="bg-white text-gray-700 font-bold py-2 px-4 rounded-lg shadow-sm hover:bg-gray-100 transition duration-300">Edit Profile</button>
+                </div>
+
+                {/* Saved Campaigns Section */}
+                <div className="mb-12">
+                    <h2 className="text-2xl font-bold text-gray-800 mb-4">My Saved Campaigns</h2>
+                    {savedCampaigns.length > 0 ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {savedCampaigns.map(campaign => (
+                                <CampaignCard key={campaign.campaign_id} campaign={campaign} />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="bg-white p-6 rounded-lg shadow-md text-center">
+                            <p className="text-gray-500">You haven't saved any campaigns yet. Click the heart icon on a campaign to save it!</p>
+                        </div>
+                    )}
+                </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {/* My Campaigns Section */}

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { createCampaign } from '../services/api';
 import { SparklesIcon, LoadingSpinner } from '../assets/icons/index.jsx';
 import { callGeminiAPI } from '../utils/gemini';
+import toast from 'react-hot-toast';
 
 const CreateCampaignPage = ({ currentUser }) => {
     const [title, setTitle] = useState('');
@@ -21,6 +22,7 @@ const CreateCampaignPage = ({ currentUser }) => {
     const handleGenerateDetails = async () => {
         if (!idea) {
             setGenerationError("Please enter an idea first.");
+            toast.error("Please enter an idea first.");
             return;
         }
         setIsGenerating(true);
@@ -40,12 +42,14 @@ const CreateCampaignPage = ({ currentUser }) => {
                 const parsed = JSON.parse(text);
                 setTitle(parsed.title || '');
                 setDescription(parsed.description || '');
+                toast.success("Campaign details generated!");
             } else {
                 throw new Error("Failed to generate campaign details.");
             }
         } catch (error) {
             console.error("Error generating campaign details:", error);
             setGenerationError("Sorry, we couldn't generate details at this time. Please try again.");
+            toast.error("Sorry, we couldn't generate details at this time. Please try again.");
         } finally {
             setIsGenerating(false);
         }
@@ -66,10 +70,11 @@ const CreateCampaignPage = ({ currentUser }) => {
                 image: image || `https://placehold.co/600x400/8b5cf6/ffffff?text=${title.replace(/\s+/g, '+')}`,
             };
             await createCampaign(newCampaign);
-            alert('Campaign submitted for approval!');
+            toast.success('Campaign submitted for approval!');
             navigate('/dashboard');
         } catch (error) {
             setError(error.message);
+            toast.error(error.message);
         } finally {
             setLoading(false);
         }

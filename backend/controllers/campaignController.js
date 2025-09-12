@@ -1,3 +1,4 @@
+const { validationResult } = require('express-validator');
 const Campaign = require('../models/campaignModel');
 
 // @desc    Fetch all campaigns
@@ -26,6 +27,11 @@ const getCampaignById = async (req, res) => {
 // @route   POST /api/campaigns
 // @access  Private
 const createCampaign = async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+
     const { title, description, image, goal_amount, category, deadline } = req.body;
 
     const campaign = new Campaign({
@@ -46,6 +52,11 @@ const createCampaign = async (req, res) => {
 // @route   PUT /api/campaigns/:id
 // @access  Private
 const updateCampaign = async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+
     const { title, description, image, goal_amount, category, deadline } = req.body;
 
     const campaign = await Campaign.findById(req.params.id);
