@@ -41,7 +41,7 @@ Installation & Setup
  * Run the development server:
    npm run dev
 
- * Open your browser and navigate to http://localhost:5173 (or the address shown in your terminal) to see the application in action!
+ * Open your browser and navigate to https://fund-nest-one.vercel.app/ to see the application in action!
 🔮 Future Enhancements
 This repository currently contains the complete, fully functional frontend. The next major phase of development will be to build and integrate the backend, which will include:
  * API Development: Building a robust RESTful API with Node.js and Express.
