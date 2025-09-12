@@ -10,7 +10,7 @@ const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 
 
-dotenv.config();
+dotenv.config({ path: './backend/.env' });
 
 connectDB();
 
